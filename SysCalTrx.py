@@ -12,7 +12,7 @@ parser.add_option('-t', dest='PLOTTSYS', metavar='PLOTTSYS',
 prefix  = options.prefix.replace("/", "_").replace(":","_").replace(" ","")
 PLOTTSYS= options.PLOTTSYS
 '''
-prefix = 'uid___A002_X102faf1_Xe5d'
+prefix = 'uid___A002_X143f15d_X1aeda'
 PLOTTSYS = True
 '''
 #-------- Read SYSCAL table

@@ -890,7 +890,6 @@ def GetChNum(msfile, spwID):
 	freq  = tb.getcell("CHAN_FREQ", spwID)
 	tb.close()
 	return chNum, chWid, freq
-
 #
 def BlDelayMatrix(antNum):
     blNum = antNum* (antNum - 1) / 2
@@ -1556,7 +1555,7 @@ def BPtable(msfile, spw, BPScan, blMap, blInv, bunchNum=1, FG=np.array([]), TS=n
         flagIndex = np.where( np.median(FG, axis=0)[indexList(timeStamp,TS)] > 0.001 )[0].tolist()
     else:
         flagIndex = list(range(len(timeStamp)))
-    text_sd = 'Use %d / %d integration' % (len(flagIndex), len(timeStamp))
+    text_sd = 'Use %d - %d / %d integration' % (min(flagIndex), max(flagIndex), len(timeStamp))
     print(text_sd)
     #
     ant0, ant1, polNum, chNum, timeNum = ANT0[0:blNum], ANT1[0:blNum], Pspec.shape[0], Xspec.shape[1], Xspec.shape[3]
